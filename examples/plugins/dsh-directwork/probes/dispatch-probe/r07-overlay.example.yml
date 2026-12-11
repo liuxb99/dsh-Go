@@ -58,3 +58,4 @@
         model:
           provider: custom-opencode-go-responses
           model: subq-savant-1.4-free
+__EXTRA_PROBE_CONFIG__
