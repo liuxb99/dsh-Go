@@ -182,13 +182,17 @@ async function waitForJsonFile(path, timeoutMs = 120_000) {
 }
 
 async function runDshProbe(overlayFile, logFile) {
-  const child = spawn('dsh', ['--profile', 'headless', '--patch', overlayFile, 'dispatch-probe'], {
-    stdio: ['ignore', 'pipe', 'pipe']
+  // stdin stays open with no task text: the headless app never starts its own
+  // turn, so it cannot dispose the agent the probe is driving.
+  const child = spawn('dsh', ['--profile', 'headless', '--patch', overlayFile, '-'], {
+    stdio: ['pipe', 'pipe', 'pipe']
   })
   const log = []
   child.stdout.on('data', (chunk) => log.push(String(chunk)))
   child.stderr.on('data', (chunk) => log.push(String(chunk)))
+  const timer = setTimeout(() => child.kill('SIGKILL'), 300_000)
   const exitCode = await new Promise((resolveExit) => child.once('exit', (code) => resolveExit(code)))
+  clearTimeout(timer)
   await writeFile(logFile, log.join(''))
   return { exitCode, log: log.join('') }
 }

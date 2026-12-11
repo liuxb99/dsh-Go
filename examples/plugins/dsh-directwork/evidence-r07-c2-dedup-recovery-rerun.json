@@ -1,0 +1,613 @@
+{
+ "round": "R07-C2",
+ "startedAt": "2026-12-11T10:17:55.925Z",
+ "port": 8787,
+ "partA": {
+  "dataDir": "/tmp/r07c2-a-ZAr5jb",
+  "dispatchId": "r07-c2-dedup-A",
+  "submit1": {
+   "ok": true,
+   "work": {
+    "work_id": "dw-20261211T101756-4cea21d609a90dfa",
+    "dispatch_id": "r07-c2-dedup-A",
+    "command": "sh /tmp/r07-c2-rerun2/A/run.sh",
+    "cwd": "/tmp/r07-c2-rerun2/A",
+    "timeout_sec": 300,
+    "status": "pending",
+    "exit_code": 0,
+    "created_at": "2026-12-11T10:17:56.237199454Z"
+   }
+  },
+  "submit2": {
+   "ok": true,
+   "work": {
+    "work_id": "dw-20261211T101756-4cea21d609a90dfa",
+    "dispatch_id": "r07-c2-dedup-A",
+    "command": "sh /tmp/r07-c2-rerun2/A/run.sh",
+    "cwd": "/tmp/r07-c2-rerun2/A",
+    "timeout_sec": 300,
+    "status": "running",
+    "slot": 1,
+    "pid": 19715,
+    "exit_code": 0,
+    "stdout_path": "/tmp/r07c2-a-ZAr5jb/logs/dw-20261211T101756-4cea21d609a90dfa.stdout.log",
+    "stderr_path": "/tmp/r07c2-a-ZAr5jb/logs/dw-20261211T101756-4cea21d609a90dfa.stderr.log",
+    "created_at": "2026-12-11T10:17:56.237199454Z",
+    "claimed_at": "2026-12-11T10:17:56.252333204Z",
+    "started_at": "2026-12-11T10:17:56.255551016Z",
+    "heartbeat_at": "2026-12-11T10:17:56.255551016Z"
+   }
+  },
+  "sameWorkId": true,
+  "workId": "dw-20261211T101756-4cea21d609a90dfa",
+  "work": {
+   "work_id": "dw-20261211T101756-4cea21d609a90dfa",
+   "dispatch_id": "r07-c2-dedup-A",
+   "command": "sh /tmp/r07-c2-rerun2/A/run.sh",
+   "cwd": "/tmp/r07-c2-rerun2/A",
+   "timeout_sec": 300,
+   "status": "succeeded",
+   "slot": 1,
+   "pid": 19715,
+   "exit_code": 0,
+   "stdout_path": "/tmp/r07c2-a-ZAr5jb/logs/dw-20261211T101756-4cea21d609a90dfa.stdout.log",
+   "stderr_path": "/tmp/r07c2-a-ZAr5jb/logs/dw-20261211T101756-4cea21d609a90dfa.stderr.log",
+   "created_at": "2026-12-11T10:17:56.237199454Z",
+   "claimed_at": "2026-12-11T10:17:56.252333204Z",
+   "started_at": "2026-12-11T10:17:56.255551016Z",
+   "finished_at": "2026-12-11T10:18:00.499911171Z",
+   "heartbeat_at": "2026-12-11T10:17:56.255551016Z"
+  },
+  "events": [
+   {
+    "seq": 1,
+    "work_id": "dw-20261211T101756-4cea21d609a90dfa",
+    "type": "accepted",
+    "detail": "durable work created",
+    "created_at": "2026-12-11T10:17:56.237244766Z"
+   },
+   {
+    "seq": 2,
+    "work_id": "dw-20261211T101756-4cea21d609a90dfa",
+    "type": "claimed",
+    "detail": "slot=1 machine=localhost",
+    "created_at": "2026-12-11T10:17:56.252345339Z"
+   },
+   {
+    "seq": 3,
+    "work_id": "dw-20261211T101756-4cea21d609a90dfa",
+    "type": "running",
+    "detail": "slot=1 pid=19715",
+    "created_at": "2026-12-11T10:17:56.255553829Z"
+   },
+   {
+    "seq": 4,
+    "work_id": "dw-20261211T101756-4cea21d609a90dfa",
+    "type": "succeeded",
+    "detail": "process exited successfully",
+    "created_at": "2026-12-11T10:18:00.499912733Z"
+   },
+   {
+    "seq": 5,
+    "work_id": "dw-20261211T101756-4cea21d609a90dfa",
+    "type": "drive_visual_upload_skipped",
+    "detail": "{\"selected\":0,\"uploaded\":0,\"reused\":0,\"failed\":0,\"skipped\":\"no eligible visual artifacts\",\"status\":\"skipped\"}",
+    "created_at": "2026-12-11T10:18:00.504358202Z"
+   },
+   {
+    "seq": 6,
+    "work_id": "dw-20261211T101756-4cea21d609a90dfa",
+    "type": "knowledge_promotion_failed",
+    "detail": "knowledge promote: Post \"http://127.0.0.1:8848/knowledge/directwork-success\": dial tcp 127.0.0.1:8848: connect: connection refused",
+    "created_at": "2026-12-11T10:18:00.5057319Z"
+   }
+  ],
+  "claimedEvents": 1,
+  "executions": 1,
+  "conflict": {
+   "ok": false,
+   "code": "HTTP_409",
+   "statusCode": 409,
+   "message": "DirectWork POST /v1/work -> 409: dispatch_id is already bound to another or unverifiable request"
+  },
+  "afterRestart": {
+   "ok": true,
+   "work": {
+    "work_id": "dw-20261211T101756-4cea21d609a90dfa",
+    "dispatch_id": "r07-c2-dedup-A",
+    "command": "sh /tmp/r07-c2-rerun2/A/run.sh",
+    "cwd": "/tmp/r07-c2-rerun2/A",
+    "timeout_sec": 300,
+    "status": "succeeded",
+    "slot": 1,
+    "pid": 19715,
+    "exit_code": 0,
+    "stdout_path": "/tmp/r07c2-a-ZAr5jb/logs/dw-20261211T101756-4cea21d609a90dfa.stdout.log",
+    "stderr_path": "/tmp/r07c2-a-ZAr5jb/logs/dw-20261211T101756-4cea21d609a90dfa.stderr.log",
+    "created_at": "2026-12-11T10:17:56.237199454Z",
+    "claimed_at": "2026-12-11T10:17:56.252333204Z",
+    "started_at": "2026-12-11T10:17:56.255551016Z",
+    "finished_at": "2026-12-11T10:18:00.499911171Z",
+    "heartbeat_at": "2026-12-11T10:17:56.255551016Z"
+   }
+  },
+  "afterRestartWork": {
+   "work_id": "dw-20261211T101756-4cea21d609a90dfa",
+   "dispatch_id": "r07-c2-dedup-A",
+   "command": "sh /tmp/r07-c2-rerun2/A/run.sh",
+   "cwd": "/tmp/r07-c2-rerun2/A",
+   "timeout_sec": 300,
+   "status": "succeeded",
+   "slot": 1,
+   "pid": 19715,
+   "exit_code": 0,
+   "stdout_path": "/tmp/r07c2-a-ZAr5jb/logs/dw-20261211T101756-4cea21d609a90dfa.stdout.log",
+   "stderr_path": "/tmp/r07c2-a-ZAr5jb/logs/dw-20261211T101756-4cea21d609a90dfa.stderr.log",
+   "created_at": "2026-12-11T10:17:56.237199454Z",
+   "claimed_at": "2026-12-11T10:17:56.252333204Z",
+   "started_at": "2026-12-11T10:17:56.255551016Z",
+   "finished_at": "2026-12-11T10:18:00.499911171Z",
+   "heartbeat_at": "2026-12-11T10:17:56.255551016Z"
+  },
+  "executionsAfterRestart": 1
+ },
+ "partB": {
+  "dataDir": "/tmp/r07c2-b-hskgKP",
+  "dispatchId": "r07-c2-restart-B",
+  "submit": {
+   "ok": true,
+   "work": {
+    "work_id": "dw-20261211T101801-d69ae49f131a3548",
+    "dispatch_id": "r07-c2-restart-B",
+    "command": "sh /tmp/r07-c2-rerun2/B/run.sh",
+    "cwd": "/tmp/r07-c2-rerun2/B",
+    "timeout_sec": 300,
+    "status": "pending",
+    "exit_code": 0,
+    "created_at": "2026-12-11T10:18:01.827307108Z"
+   }
+  },
+  "workId": "dw-20261211T101801-d69ae49f131a3548",
+  "partialEvidence": {
+   "probe": "r07-c-last-mile",
+   "startedAt": "2026-12-11T10:18:03.577Z",
+   "taskFile": "/tmp/r07-c2-rerun2/B/task.json",
+   "resultFile": "/tmp/r07-c2-rerun2/B/result.json",
+   "out": "/tmp/r07-c2-rerun2/B/probe-evidence.json",
+   "dedupStoreFile": null,
+   "pid": 19853,
+   "taskId": "r07c2-b",
+   "dispatchId": "r07-c2-restart-B",
+   "leaseId": "local-lease-r07c2-b",
+   "instruction": "請慢慢思考後回答：9 乘 9 等於多少？",
+   "resumeSessionId": null,
+   "sessionId": "9059aebf-34d0-49e7-8a5c-5f94644cbf77",
+   "selected": {
+    "provider": "custom-opencode-go-responses",
+    "model": "subq-savant-1.4-free"
+   },
+   "composedPreset": null,
+   "partial": true,
+   "progress": [
+    {
+     "phase": "accepted",
+     "detail": {
+      "projectId": null,
+      "round": null,
+      "taskRef": "r07c2-b"
+     },
+     "at": "2026-12-11T10:18:03.611Z"
+    }
+   ]
+  },
+  "workWhileRunning": {
+   "work_id": "dw-20261211T101801-d69ae49f131a3548",
+   "dispatch_id": "r07-c2-restart-B",
+   "command": "sh /tmp/r07-c2-rerun2/B/run.sh",
+   "cwd": "/tmp/r07-c2-rerun2/B",
+   "timeout_sec": 300,
+   "status": "running",
+   "slot": 1,
+   "pid": 19846,
+   "exit_code": 0,
+   "stdout_path": "/tmp/r07c2-b-hskgKP/logs/dw-20261211T101801-d69ae49f131a3548.stdout.log",
+   "stderr_path": "/tmp/r07c2-b-hskgKP/logs/dw-20261211T101801-d69ae49f131a3548.stderr.log",
+   "created_at": "2026-12-11T10:18:01.827307108Z",
+   "claimed_at": "2026-12-11T10:18:02.079928045Z",
+   "started_at": "2026-12-11T10:18:02.08332617Z",
+   "heartbeat_at": "2026-12-11T10:18:02.08332617Z"
+  },
+  "orphanPid": 19853,
+  "orphanCmdline": "/opt/node/bin/node /opt/dsh/node_modules/@deepseek-ai/dsh/lib/bin.js --profile headless --patch /tmp/r07-c2-rerun2/B/overlay.yml dispatch-probe",
+  "orphanAliveBeforeRestart": true,
+  "workAfterRestart": {
+   "work_id": "dw-20261211T101801-d69ae49f131a3548",
+   "dispatch_id": "r07-c2-restart-B",
+   "command": "sh /tmp/r07-c2-rerun2/B/run.sh",
+   "cwd": "/tmp/r07-c2-rerun2/B",
+   "timeout_sec": 300,
+   "status": "failed",
+   "slot": 1,
+   "pid": 19846,
+   "exit_code": -1,
+   "stdout_path": "/tmp/r07c2-b-hskgKP/logs/dw-20261211T101801-d69ae49f131a3548.stdout.log",
+   "stderr_path": "/tmp/r07c2-b-hskgKP/logs/dw-20261211T101801-d69ae49f131a3548.stderr.log",
+   "created_at": "2026-12-11T10:18:01.827307108Z",
+   "claimed_at": "2026-12-11T10:18:02.079928045Z",
+   "started_at": "2026-12-11T10:18:02.08332617Z",
+   "finished_at": "2026-12-11T10:18:04.144707992Z",
+   "heartbeat_at": "2026-12-11T10:18:02.08332617Z"
+  },
+  "retry": {
+   "ok": false,
+   "code": "HTTP_400",
+   "statusCode": 400,
+   "message": "DirectWork POST /v1/work/dw-20261211T101801-d69ae49f131a3548/retry -> 400: work dw-20261211T101801-d69ae49f131a3548 cannot be retried: prior attempt has no confirmed failed exit (status=failed)"
+  },
+  "executions": 1,
+  "orphanAliveAfterRestart": false,
+  "orphanAliveAfterKill": false
+ },
+ "partC": {
+  "dispatchId": "r07-c2-plugin-dedup-C",
+  "firstRun": {
+   "exitCode": 0,
+   "evidence": {
+    "probe": "r07-c-last-mile",
+    "startedAt": "2026-12-11T10:18:06.360Z",
+    "taskFile": "/tmp/r07-c2-rerun2/C/task.json",
+    "resultFile": "/tmp/r07-c2-rerun2/C/result-1.json",
+    "out": "/tmp/r07-c2-rerun2/C/probe-1.json",
+    "dedupStoreFile": "/tmp/r07-c2-rerun2/dedup-store.json",
+    "pid": 20158,
+    "taskId": "r07c2-c",
+    "dispatchId": "r07-c2-plugin-dedup-C",
+    "leaseId": "local-lease-r07c2-c",
+    "instruction": "請用繁體中文一句話回答：1 加 1 等於多少？",
+    "resumeSessionId": null,
+    "sessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+    "selected": {
+     "provider": "custom-opencode-go-responses",
+     "model": "subq-savant-1.4-free"
+    },
+    "composedPreset": null,
+    "drive": {
+     "status": "idle",
+     "reason": {
+      "kind": "completed"
+     },
+     "lastMessage": "1 加 1 等於 2。",
+     "messageCount": 6,
+     "messages": [
+      {
+       "role": "system",
+       "text": "You are an AI agent powered by DeepSeek Harness.\n\nYou are a coding agent powered by the subq-savant-1.4-free model.\n\nCheck the [exit code: N] marker on every bash result; investigate failures before m"
+      },
+      {
+       "role": "user",
+       "text": "請用繁體中文一句話回答：1 加 1 等於多少？"
+      },
+      {
+       "role": "user",
+       "text": "<system-reminder>\nThe following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not ove"
+      },
+      {
+       "role": "user",
+       "text": "Current runtime context. This snapshot supersedes earlier runtime-context snapshots.\n\nCurrent working directory: \"/tmp/r07-c2-rerun2/C\".\n\nCurrent DSH file policy: workspace-write. Any available operat"
+      },
+      {
+       "role": "user",
+       "text": "<system-reminder>\nA skill is a reusable set of task-specific instructions. The following skills are available in this session:\n\n<available_skills>\n- `cli-import-output-verification`: 用 AI-CivilCAD imp"
+      },
+      {
+       "role": "assistant",
+       "text": "1 加 1 等於 2。"
+      }
+     ],
+     "elapsedMs": 4178
+    },
+    "stats": {
+     "claimed": 1,
+     "accepted": 1,
+     "completed": 1,
+     "failed": 0,
+     "duplicates": 0,
+     "conflicts": 0,
+     "active": 0,
+     "stopping": true,
+     "stopReason": null
+    },
+    "outcomes": [
+     {
+      "status": "completed",
+      "dispatchId": "r07-c2-plugin-dedup-C",
+      "taskId": "r07c2-c",
+      "sessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+      "model": {
+       "provider": "custom-opencode-go-responses",
+       "model": "subq-savant-1.4-free"
+      },
+      "summary": "1 加 1 等於 2。"
+     }
+    ],
+    "progress": [
+     {
+      "phase": "accepted",
+      "detail": {
+       "projectId": null,
+       "round": null,
+       "taskRef": "r07c2-c"
+      },
+      "at": "2026-12-11T10:18:06.409Z"
+     },
+     {
+      "phase": "running",
+      "detail": {
+       "sessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+       "model": "custom-opencode-go-responses/subq-savant-1.4-free"
+      },
+      "at": "2026-12-11T10:18:06.770Z"
+     },
+     {
+      "phase": "reporting",
+      "detail": {
+       "outcome": "complete"
+      },
+      "at": "2026-12-11T10:18:10.951Z"
+     }
+    ],
+    "records": [
+     {
+      "dispatchId": "r07-c2-plugin-dedup-C",
+      "payloadDigest": "fdcfe0f0e113b230fa81e035aff2fa5d8c62225abd0c6de4fe62166633500832",
+      "state": "completed",
+      "taskId": "r07c2-c",
+      "attempts": 1,
+      "firstSeenAt": 1796984286386,
+      "updatedAt": 1796984290961,
+      "terminal": {
+       "status": "completed",
+       "dispatchId": "r07-c2-plugin-dedup-C",
+       "taskId": "r07c2-c",
+       "sessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+       "model": {
+        "provider": "custom-opencode-go-responses",
+        "model": "subq-savant-1.4-free"
+       },
+       "summary": "1 加 1 等於 2。"
+      },
+      "startedAt": 1796984286395
+     }
+    ],
+    "finishedAt": "2026-12-11T10:18:10.961Z",
+    "totalElapsedMs": 4601
+   }
+  },
+  "secondRun": {
+   "exitCode": 0,
+   "evidence": {
+    "probe": "r07-c-last-mile",
+    "startedAt": "2026-12-11T10:18:12.447Z",
+    "taskFile": "/tmp/r07-c2-rerun2/C/task.json",
+    "resultFile": "/tmp/r07-c2-rerun2/C/result-2.json",
+    "out": "/tmp/r07-c2-rerun2/C/probe-2.json",
+    "dedupStoreFile": "/tmp/r07-c2-rerun2/dedup-store.json",
+    "pid": 20177,
+    "taskId": "r07c2-c",
+    "dispatchId": "r07-c2-plugin-dedup-C",
+    "leaseId": "local-lease-r07c2-c",
+    "instruction": "請用繁體中文一句話回答：1 加 1 等於多少？",
+    "resumeSessionId": null,
+    "stats": {
+     "claimed": 2,
+     "accepted": 0,
+     "completed": 0,
+     "failed": 0,
+     "duplicates": 1,
+     "conflicts": 0,
+     "active": 0,
+     "stopping": true,
+     "stopReason": null
+    },
+    "outcomes": [],
+    "progress": [],
+    "records": [
+     {
+      "dispatchId": "r07-c2-plugin-dedup-C",
+      "payloadDigest": "fdcfe0f0e113b230fa81e035aff2fa5d8c62225abd0c6de4fe62166633500832",
+      "state": "completed",
+      "taskId": "r07c2-c",
+      "attempts": 1,
+      "firstSeenAt": 1796984286386,
+      "updatedAt": 1796984290961,
+      "terminal": {
+       "status": "completed",
+       "dispatchId": "r07-c2-plugin-dedup-C",
+       "taskId": "r07c2-c",
+       "sessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+       "model": {
+        "provider": "custom-opencode-go-responses",
+        "model": "subq-savant-1.4-free"
+       },
+       "summary": "1 加 1 等於 2。"
+      },
+      "startedAt": 1796984286395
+     }
+    ],
+    "finishedAt": "2026-12-11T10:18:12.495Z",
+    "totalElapsedMs": 48
+   }
+  },
+  "store": {
+   "directwork/dispatch/r07-c2-plugin-dedup-C": {
+    "dispatchId": "r07-c2-plugin-dedup-C",
+    "payloadDigest": "fdcfe0f0e113b230fa81e035aff2fa5d8c62225abd0c6de4fe62166633500832",
+    "state": "completed",
+    "taskId": "r07c2-c",
+    "attempts": 1,
+    "firstSeenAt": 1796984286386,
+    "updatedAt": 1796984290961,
+    "terminal": {
+     "status": "completed",
+     "dispatchId": "r07-c2-plugin-dedup-C",
+     "taskId": "r07c2-c",
+     "sessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+     "model": {
+      "provider": "custom-opencode-go-responses",
+      "model": "subq-savant-1.4-free"
+     },
+     "summary": "1 加 1 等於 2。"
+    },
+    "startedAt": 1796984286395
+   }
+  },
+  "firstSessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+  "secondSessionId": null,
+  "onlyOneSession": true
+ },
+ "partD": {
+  "dispatchId": "r07-c2-resume-D",
+  "resumedFrom": "f901bff3-1cea-4743-944c-4668c18e6284",
+  "exitCode": 0,
+  "evidence": {
+   "probe": "r07-c-last-mile",
+   "startedAt": "2026-12-11T10:18:13.961Z",
+   "taskFile": "/tmp/r07-c2-rerun2/C/task.json",
+   "resultFile": "/tmp/r07-c2-rerun2/C/result.json",
+   "out": "/tmp/r07-c2-rerun2/C/probe.json",
+   "dedupStoreFile": null,
+   "pid": 20189,
+   "taskId": "r07c2-d",
+   "dispatchId": "r07-c2-resume-D",
+   "leaseId": "local-lease-r07c2-d",
+   "instruction": "請用繁體中文一句話回答：3 加 3 等於多少？",
+   "resumeSessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+   "sessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+   "selected": {
+    "provider": "custom-opencode-go-responses",
+    "model": "subq-savant-1.4-free"
+   },
+   "composedPreset": null,
+   "drive": {
+    "status": "idle",
+    "reason": {
+     "kind": "completed"
+    },
+    "lastMessage": "3 加 3 等於 6。",
+    "messageCount": 8,
+    "messages": [
+     {
+      "role": "system",
+      "text": "You are an AI agent powered by DeepSeek Harness.\n\nYou are a coding agent powered by the subq-savant-1.4-free model.\n\nCheck the [exit code: N] marker on every bash result; investigate failures before m"
+     },
+     {
+      "role": "user",
+      "text": "請用繁體中文一句話回答：1 加 1 等於多少？"
+     },
+     {
+      "role": "user",
+      "text": "<system-reminder>\nThe following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not ove"
+     },
+     {
+      "role": "user",
+      "text": "Current runtime context. This snapshot supersedes earlier runtime-context snapshots.\n\nCurrent working directory: \"/tmp/r07-c2-rerun2/C\".\n\nCurrent DSH file policy: workspace-write. Any available operat"
+     },
+     {
+      "role": "user",
+      "text": "<system-reminder>\nA skill is a reusable set of task-specific instructions. The following skills are available in this session:\n\n<available_skills>\n- `cli-import-output-verification`: 用 AI-CivilCAD imp"
+     },
+     {
+      "role": "assistant",
+      "text": "1 加 1 等於 2。"
+     },
+     {
+      "role": "user",
+      "text": "請用繁體中文一句話回答：3 加 3 等於多少？"
+     },
+     {
+      "role": "assistant",
+      "text": "3 加 3 等於 6。"
+     }
+    ],
+    "elapsedMs": 21558
+   },
+   "stats": {
+    "claimed": 1,
+    "accepted": 1,
+    "completed": 1,
+    "failed": 0,
+    "duplicates": 0,
+    "conflicts": 0,
+    "active": 0,
+    "stopping": true,
+    "stopReason": null
+   },
+   "outcomes": [
+    {
+     "status": "completed",
+     "dispatchId": "r07-c2-resume-D",
+     "taskId": "r07c2-d",
+     "sessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+     "model": {
+      "provider": "custom-opencode-go-responses",
+      "model": "subq-savant-1.4-free"
+     },
+     "summary": "3 加 3 等於 6。"
+    }
+   ],
+   "progress": [
+    {
+     "phase": "accepted",
+     "detail": {
+      "projectId": null,
+      "round": null,
+      "taskRef": "r07c2-d"
+     },
+     "at": "2026-12-11T10:18:13.998Z"
+    },
+    {
+     "phase": "running",
+     "detail": {
+      "sessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+      "model": "custom-opencode-go-responses/subq-savant-1.4-free"
+     },
+     "at": "2026-12-11T10:18:14.519Z"
+    },
+    {
+     "phase": "reporting",
+     "detail": {
+      "outcome": "complete"
+     },
+     "at": "2026-12-11T10:18:36.080Z"
+    }
+   ],
+   "records": [
+    {
+     "dispatchId": "r07-c2-resume-D",
+     "payloadDigest": "832550d27fe0508bb2832b45c464e3b89c5796b6ffb017623ff141f19877af82",
+     "state": "completed",
+     "taskId": "r07c2-d",
+     "attempts": 1,
+     "firstSeenAt": 1796984293986,
+     "updatedAt": 1796984316090,
+     "terminal": {
+      "status": "completed",
+      "dispatchId": "r07-c2-resume-D",
+      "taskId": "r07c2-d",
+      "sessionId": "f901bff3-1cea-4743-944c-4668c18e6284",
+      "model": {
+       "provider": "custom-opencode-go-responses",
+       "model": "subq-savant-1.4-free"
+      },
+      "summary": "3 加 3 等於 6。"
+     },
+     "startedAt": 1796984293992
+    }
+   ],
+   "finishedAt": "2026-12-11T10:18:36.090Z",
+   "totalElapsedMs": 22129
+  },
+  "sameSession": true
+ },
+ "finishedAt": "2026-12-11T10:18:36.139Z"
+}
