@@ -1,0 +1,86 @@
+{
+  "name": "dsh-directwork",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DSH Go plugin that accepts natural-language work dispatched through DirectWork and runs it autonomously in its own conversation.",
+  "type": "module",
+  "main": "lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./ui": "./lib/ui.js"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "install.sh",
+    "update.sh",
+    "scripts"
+  ],
+  "engines": {
+    "node": ">=22",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "scripts": {
+    "test": "node --test test/unit/*.test.js test/integration/*.test.js",
+    "check": "bash scripts/check.sh",
+    "release": "bash scripts/release.sh",
+    "e2e": "node test/e2e/run-e2e.mjs",
+    "e2e:fake": "node test/e2e/run-e2e.mjs --driver fake",
+    "e2e:local": "node test/e2e/run-e2e.mjs --driver local-node"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "远程派工",
+      "en": "Remote dispatch"
+    },
+    "icon": "team",
+    "contributes": {
+      "panels": [
+        {
+          "id": "directwork",
+          "title": {
+            "zh": "远程派工",
+            "en": "Remote dispatch"
+          },
+          "icon": "team",
+          "placement": [
+            "session.tab",
+            "features"
+          ]
+        }
+      ],
+      "composer.strip": [
+        {
+          "id": "directwork-status",
+          "icon": "team",
+          "panel": "directwork"
+        }
+      ],
+      "composer.actions": [
+        {
+          "id": "directwork-open",
+          "label": {
+            "zh": "派工",
+            "en": "Dispatch"
+          },
+          "icon": "team"
+        },
+        {
+          "id": "directwork-sync",
+          "label": {
+            "zh": "同步",
+            "en": "Sync"
+          },
+          "icon": "refresh"
+        }
+      ]
+    }
+  }
+}

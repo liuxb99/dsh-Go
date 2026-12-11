@@ -1,0 +1,5 @@
+# dsh-directwork: one Cordis plugin row for the DSH host.
+# id must be unique in the profile; name must equal "name" in package.json.
+- insert:
+    - id: dsh-directwork
+      name: dsh-directwork
