@@ -1,0 +1,9 @@
+# id: any unique id; name: must equal "name" in package.json.
+# spawn: false keeps the probe from creating a real session by accident.
+- insert:
+    - id: native-probe
+      name: dsh-directwork-native-probe
+      config:
+        spawn: false
+        provider: subq
+        model: subq-savant-1.4-free

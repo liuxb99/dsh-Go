@@ -1,0 +1,44 @@
+{
+  "name": "dsh-directwork-native-probe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal probe: dsh-go strip + agents/agentTeams/sessions injection + pinned free model.",
+  "type": "module",
+  "main": "lib/index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/cordis": "*",
+    "@deepseek-ai/dsh-agent": "*",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-session": "*",
+    "@deepseek-ai/dsh-tools": "*"
+  },
+  "dshGo": {
+    "v": 1,
+    "title": { "zh": "原生探针", "en": "Native probe" },
+    "icon": "puzzle",
+    "contributes": {
+      "composer.strip": [
+        { "id": "probe-status", "icon": "puzzle", "panel": "probe-panel" }
+      ],
+      "panels": [
+        {
+          "id": "probe-panel",
+          "title": { "zh": "原生探针", "en": "Native probe" },
+          "icon": "puzzle",
+          "placement": ["features"]
+        }
+      ]
+    }
+  }
+}

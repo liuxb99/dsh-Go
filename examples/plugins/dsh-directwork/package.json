@@ -22,7 +22,7 @@
     "dsh": ">=0.2.1-rc.2 <0.3.0-0"
   },
   "scripts": {
-    "test": "node --test test/unit/*.test.js test/integration/*.test.js",
+    "test": "node --test test/unit/*.test.js test/unit/*.test.cjs test/integration/*.test.js",
     "check": "bash scripts/check.sh",
     "release": "bash scripts/release.sh",
     "e2e": "node test/e2e/run-e2e.mjs",
@@ -37,7 +37,7 @@
   "dshGo": {
     "v": 1,
     "title": {
-      "zh": "远程派工",
+      "zh": "\u8fdc\u7a0b\u6d3e\u5de5",
       "en": "Remote dispatch"
     },
     "icon": "team",
@@ -46,7 +46,7 @@
         {
           "id": "directwork",
           "title": {
-            "zh": "远程派工",
+            "zh": "\u8fdc\u7a0b\u6d3e\u5de5",
             "en": "Remote dispatch"
           },
           "icon": "team",
@@ -67,7 +67,7 @@
         {
           "id": "directwork-open",
           "label": {
-            "zh": "派工",
+            "zh": "\u6d3e\u5de5",
             "en": "Dispatch"
           },
           "icon": "team"
@@ -75,7 +75,7 @@
         {
           "id": "directwork-sync",
           "label": {
-            "zh": "同步",
+            "zh": "\u540c\u6b65",
             "en": "Sync"
           },
           "icon": "refresh"

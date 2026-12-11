@@ -2,37 +2,49 @@
 
 Updated: 2026-12-11 (Asia/Taipei)
 
+## Priority (changed by the user)
+
+The highest priority is no longer polishing every plugin feature. It is the
+**real end-to-end loop DirectWork -> online DSH Go**:
+
+1. DirectWork recognises the online DSH Go device.
+2. A natural-language task is submitted remotely.
+3. DSH Go claims it automatically.
+4. It opens a conversation and runs it with an existing free model.
+5. No manual tap or typing on the phone.
+6. The result is written back automatically.
+7. The next task is claimed automatically.
+
+Phase 1 only has to work while DSH Go is online; offline wake-up and Android
+background limits are deferred. Accept on ONE phone first, then roll out to the
+other phones. Reuse existing plugins and the DirectWork protocol; do not build a
+second dispatch platform.
+
 ## Where we are
 
-Continuation of the dsh-directwork R&D line. The baseline charter, 40-round plan
-and three read-only audits already exist in `docs/`:
+R&D continues with six agents in parallel on the same worktrees
+(`../dsh-directwork-wt/`), but the round work is now E2E-first:
 
-- `docs/CHARTER.md` — mission, required outcomes, non-goals, evidence rules
-- `docs/ROUNDS.md` — R01–R40 plan
-- `docs/baseline/DSH-API-AUDIT.md` — DSH services, Session/Executor API, reuse matrix
-- `docs/baseline/DIRECTWORK-AUDIT.md` — DirectWork queue, Supabase, claim/lease, risks
-- `docs/baseline/PROJECT-GOAL-ARCHITECTURE.md` — target architecture draft
-
-The six R&D worktrees already exist under `../dsh-directwork-wt/` on branches
-`rd/a-native`, `rd/b-directwork`, `rd/c-session`, `rd/d-android`,
-`rd/e-longtask`, `rd/f-product`.
-
-## Active wave
-
-R01–R05 audit wave, second team. One task per agent, all parallel:
-
-| Agent | Branch | Round-1 deliverable |
+| Agent | Branch | E2E-first deliverable |
 |---|---|---|
-| agent-a | `rd/a-native` | DSH Go plugin/Session/Executor audit + probe plugin |
-| agent-b | `rd/b-directwork` | DirectWork Supabase adapter contract + credential reality check |
-| agent-c | `rd/c-session` | Session orchestrator prototype (auto conversation, team, free model) |
-| agent-d | `rd/d-android` | Foreground/background/lock-screen/network real-device evidence |
-| agent-e | `rd/e-longtask` | Checkpoint / resume / continuation design + prototype |
-| agent-f | `rd/f-product` | Test harness, packaging skeleton, 10-scenario acceptance matrix |
+| agent-a | `rd/a-native` | programmatic conversation + free model + drive to idle, no user input |
+| agent-b | `rd/b-directwork` | real queue access path (credentials reality, claim/complete) |
+| agent-c | `rd/c-session` | dispatch -> claim -> session -> run -> report -> next |
+| agent-d | `rd/d-android` | online state, heartbeat, per-phone node identity |
+| agent-e | `rd/e-longtask` | checkpoint, no double-run, auto continuation |
+| agent-f | `rd/f-product` | E2E harness, installable package, push to `liuxb99/dsh-go` |
 
-Each agent writes only inside its own worktree, commits on its own branch, and
-ends with `docs/rounds/r01-<agent>-<topic>.md`. The Lead merges shared modules
-and keeps DirectWork production untouched.
+Baseline docs remain in `docs/CHARTER.md`, `docs/ROUNDS.md`,
+`docs/INTEGRATION-CONTRACT.md` and `docs/baseline/`.
+
+## Known blocker
+
+No DirectWork Supabase credential exists on this phone so far (checked env,
+shell history, workspace configs, `/sdcard`, DSH credentials). Agent B is
+determining the shortest authorised path (enrollment/relay/local node) without
+copying secrets into the repository. Until then the loop is accepted on the real
+local DirectWork node protocol, and the Supabase leg is marked BLOCKED with the
+exact missing condition.
 
 ## Evidence rules
 

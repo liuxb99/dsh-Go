@@ -15,4 +15,7 @@ marked BLOCKED with the exact missing condition, never silently skipped.
 
 ## Current round
 
-R01–R05 (audit wave).
+R06–R10 / R16–R20 merged into one E2E-first wave (2026-12-11): build the real
+DirectWork -> online DSH Go loop and accept it on one phone before widening. The
+R01-R05 baseline audits are already in `docs/baseline/`; no further audit round
+blocks the loop.

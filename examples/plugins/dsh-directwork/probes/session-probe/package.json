@@ -1,0 +1,16 @@
+{
+  "name": "dsh-directwork-session-probe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Minimal probe: programmatically open a DSH work session with a preset + free model, send one prompt, drive to idle, record evidence. No human input.",
+  "type": "module",
+  "main": "lib/index.js",
+  "engines": {
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0"
+  },
+  "peerDependencies": {
+    "@deepseek-ai/dsh-agent": "*",
+    "@deepseek-ai/dsh-llm": "*",
+    "@deepseek-ai/dsh-session": "*"
+  }
+}

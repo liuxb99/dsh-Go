@@ -1,0 +1,62 @@
+# R06-A probe overlay (example)
+#
+# Copy to /tmp/r06-overlay.yml and run:
+#   dsh --profile headless --patch /tmp/r06-overlay.yml "Say OK and nothing else."
+#
+# It boots the ordinary headless stack, enables credentials, configures the
+# existing free SubQ route, mounts a tiny preset and loads the session probe.
+# Adjust `resumeSessionId` to test the resume path.
+- id: credentials
+  name: '@deepseek-ai/dsh-credentials-local'
+  disabled: false
+- id: llm-pi-ai
+  name: '@deepseek-ai/dsh-llm-pi-ai'
+  config:
+    providers:
+      custom-opencode-go-responses:
+        displayName: opencode-go-subq
+        api: openai-responses
+        baseURL: https://opencode.ai/inference/go/openai/v1
+        apiKeyEnv: CUSTOM_OPENCODE_GO_API_KEY
+        models:
+          - id: subq-savant-1.4-free
+            name: SubQ Savant 1.4 Free
+            contextWindow: 4194304
+            maxTokens: 4194304
+            input: [text, image]
+        compat:
+          supportsDeveloperRole: false
+- id: agent-default-model
+  name: '@deepseek-ai/dsh-agent-default-model'
+  config:
+    provider: custom-opencode-go-responses
+    model: subq-savant-1.4-free
+- insert:
+    - id: agent-preset-registry
+      name: '@deepseek-ai/dsh-agent-preset-registry'
+      config:
+        default: probe
+    - id: preset-probe
+      name: '@deepseek-ai/dsh-agent-preset'
+      config:
+        id: probe
+        order: 1
+        plugins:
+          - id: persona
+            name: '@deepseek-ai/dsh-persona'
+            config:
+              prefix: You are a terse assistant. Answer in one short sentence.
+    - id: session-probe
+      name: file:///ROOT/workspace/dsh-directwork-wt/agent-a/probes/session-probe/lib/index.js
+      config:
+        run: true
+        cwd: /ROOT/workspace/dsh-directwork-wt/agent-a
+        preset: probe
+        model:
+          provider: custom-opencode-go-responses
+          model: subq-savant-1.4-free
+        # resumeSessionId: <session id>   # uncomment to test resume
+        prompt: 'Please answer in one short sentence: what is 2 + 2?'
+        timeoutMs: 180000
+        out: /tmp/r06-a-evidence.json
+        exitWhenDone: true

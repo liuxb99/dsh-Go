@@ -8,7 +8,7 @@ the plugin package root.
 
 | Path | Owner | Purpose |
 |---|---|---|
-| `lib/index.js` | Lead | Cordis wiring, service registration, dshGo surface registration |
+| `lib/index.js` | F builds the skeleton; Lead owns final wiring | Cordis wiring, service registration, dshGo surface registration |
 | `lib/native/session.js` | A | Create/resume/drive a DSH Agent+Session; model selection |
 | `lib/native/team.js` | A | Start Agent Teams roster + task DAG in a session |
 | `lib/directwork/client.js` | B | DirectWork HTTP/Supabase client: register, claim, heartbeat, progress, complete/fail |
