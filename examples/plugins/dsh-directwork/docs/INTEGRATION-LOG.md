@@ -43,3 +43,14 @@ team until verified against real code/tests.
 | Pushed integrated package | `liuxb99/dsh-Go` `feat/dsh-directwork-plugin` `07b1e712c` |
 
 Open: t3 (orchestrator) in flight; Supabase production leg BLOCKED (see `docs/rounds/r06-b-directwork-access.md` §5).
+
+## 2026-12-11 17:2x — R07-C last mile (real, no Supabase)
+
+Merged `rd/c-session` (`ba71a63`). Real run on this phone: Go `directwork-node`
+(:8787, throwaway data) → two natural-language Works submitted with B's real
+client → DSH headless engine executed each Work → A's `openWorkSession` created
+real sessions with the free model → results written back → Work 2 claimed 6.5 ms
+after Work 1 → graceful stop. Sessions verified on disk:
+`ecacdaf1-3a8b-4935-847f-a85c3548b2e3`, `b8d4320a-6e51-4b4f-9566-4e42af1f72d9`.
+Evidence: `docs/rounds/r07-c-last-mile.md`, `evidence-r07-c-last-mile.json`.
+Supabase production queue: BLOCKED (node key + PostgREST key).

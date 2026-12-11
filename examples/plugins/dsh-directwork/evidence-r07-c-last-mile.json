@@ -1,0 +1,527 @@
+{
+ "round": "R07-C",
+ "startedAt": "2026-12-11T09:25:11.058Z",
+ "nodeBin": "/tmp/dw-build-matrix/directwork-node-linux-arm64",
+ "nodeBaseUrl": "http://127.0.0.1:8787",
+ "nodeDataDir": "/tmp/r07-dw-node-HuyKOb",
+ "tasks": [
+  {
+   "dispatchId": "r07-c-lastmile-1",
+   "instruction": "請用繁體中文簡短回答：2 加 2 等於多少？只回答一句。",
+   "dir": "/tmp/r07-c/evidence/work-1",
+   "taskFile": "/tmp/r07-c/evidence/work-1/task.json",
+   "resultFile": "/tmp/r07-c/evidence/work-1/result.json",
+   "outFile": "/tmp/r07-c/evidence/work-1/probe-evidence.json",
+   "overlayFile": "/tmp/r07-c/evidence/work-1/overlay.yml",
+   "command": "dsh --profile headless --patch /tmp/r07-c/evidence/work-1/overlay.yml dispatch-probe",
+   "submitted": {
+    "work_id": "dw-20261211T092511-0907baa955675fa0",
+    "dispatch_id": "r07-c-lastmile-1",
+    "command": "dsh --profile headless --patch /tmp/r07-c/evidence/work-1/overlay.yml dispatch-probe",
+    "cwd": "/tmp/r07-c/evidence/work-1",
+    "timeout_sec": 300,
+    "status": "pending",
+    "exit_code": 0,
+    "created_at": "2026-12-11T09:25:11.622242953Z"
+   },
+   "workId": "dw-20261211T092511-0907baa955675fa0",
+   "work": {
+    "work_id": "dw-20261211T092511-0907baa955675fa0",
+    "dispatch_id": "r07-c-lastmile-1",
+    "command": "dsh --profile headless --patch /tmp/r07-c/evidence/work-1/overlay.yml dispatch-probe",
+    "cwd": "/tmp/r07-c/evidence/work-1",
+    "timeout_sec": 300,
+    "status": "succeeded",
+    "slot": 1,
+    "pid": 21982,
+    "exit_code": 0,
+    "stdout_path": "/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-0907baa955675fa0.stdout.log",
+    "stderr_path": "/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-0907baa955675fa0.stderr.log",
+    "created_at": "2026-12-11T09:25:11.622242953Z",
+    "claimed_at": "2026-12-11T09:25:11.751187692Z",
+    "started_at": "2026-12-11T09:25:11.756204359Z",
+    "finished_at": "2026-12-11T09:25:16.130615815Z",
+    "heartbeat_at": "2026-12-11T09:25:11.756204359Z"
+   },
+   "events": [
+    {
+     "seq": 1,
+     "work_id": "dw-20261211T092511-0907baa955675fa0",
+     "type": "accepted",
+     "detail": "durable work created",
+     "created_at": "2026-12-11T09:25:11.622300296Z"
+    },
+    {
+     "seq": 3,
+     "work_id": "dw-20261211T092511-0907baa955675fa0",
+     "type": "claimed",
+     "detail": "slot=1 machine=localhost",
+     "created_at": "2026-12-11T09:25:11.751201442Z"
+    },
+    {
+     "seq": 4,
+     "work_id": "dw-20261211T092511-0907baa955675fa0",
+     "type": "running",
+     "detail": "slot=1 pid=21982",
+     "created_at": "2026-12-11T09:25:11.756210765Z"
+    },
+    {
+     "seq": 5,
+     "work_id": "dw-20261211T092511-0907baa955675fa0",
+     "type": "succeeded",
+     "detail": "process exited successfully",
+     "created_at": "2026-12-11T09:25:16.130617847Z"
+    },
+    {
+     "seq": 6,
+     "work_id": "dw-20261211T092511-0907baa955675fa0",
+     "type": "drive_visual_upload_skipped",
+     "detail": "{\"selected\":0,\"uploaded\":0,\"reused\":0,\"failed\":0,\"skipped\":\"no eligible visual artifacts\",\"status\":\"skipped\"}",
+     "created_at": "2026-12-11T09:25:16.134166128Z"
+    },
+    {
+     "seq": 7,
+     "work_id": "dw-20261211T092511-0907baa955675fa0",
+     "type": "knowledge_promotion_failed",
+     "detail": "knowledge promote: Post \"http://127.0.0.1:8848/knowledge/directwork-success\": dial tcp 127.0.0.1:8848: connect: connection refused",
+     "created_at": "2026-12-11T09:25:16.135937534Z"
+    }
+   ],
+   "stdout": "{\"work_id\":\"dw-20261211T092511-0907baa955675fa0\",\"stream\":\"stdout\",\"path\":\"/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-0907baa955675fa0.stdout.log\",\"size\":440,\"text\":\"[dispatch-progress] accepted {\\\"projectId\\\":\\\"R07-C\\\",\\\"round\\\":\\\"r07\\\",\\\"taskRef\\\":\\\"lastmile-1\\\"}\\n[dispatch-progress] running {\\\"sessionId\\\":\\\"ecacdaf1-3a8b-4935-847f-a85c3548b2e3\\\",\\\"model\\\":\\\"custom-opencode-go-responses/subq-savant-1.4-free\\\"}\\n[dispatch-progress] reporting {\\\"outcome\\\":\\\"complete\\\"}\\n[dispatch-terminal] succeeded\\n[dispatch-probe] completed session=ecacdaf1-3a8b-4935-847f-a85c3548b2e3 model=custom-opencode-go-responses/subq-savant-1.4-free\\n\",\"encoding\":\"utf-8\",\"truncated\":false}\n",
+   "stderr": "{\"work_id\":\"dw-20261211T092511-0907baa955675fa0\",\"stream\":\"stderr\",\"path\":\"/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-0907baa955675fa0.stderr.log\",\"size\":0,\"text\":\"\",\"encoding\":\"utf-8\",\"truncated\":false}\n",
+   "probeEvidence": {
+    "probe": "r07-c-last-mile",
+    "startedAt": "2026-12-11T09:25:13.281Z",
+    "taskFile": "/tmp/r07-c/evidence/work-1/task.json",
+    "resultFile": "/tmp/r07-c/evidence/work-1/result.json",
+    "out": "/tmp/r07-c/evidence/work-1/probe-evidence.json",
+    "taskId": "r07-task-1",
+    "dispatchId": "r07-c-lastmile-1",
+    "leaseId": "local-lease-1",
+    "sessionId": "ecacdaf1-3a8b-4935-847f-a85c3548b2e3",
+    "selected": {
+     "provider": "custom-opencode-go-responses",
+     "model": "subq-savant-1.4-free"
+    },
+    "composedPreset": "lastmile",
+    "drive": {
+     "status": "idle",
+     "reason": {
+      "kind": "completed"
+     },
+     "lastMessage": "2 加 2 等於 4。",
+     "messageCount": 6,
+     "messages": [
+      {
+       "role": "system",
+       "text": "You are an AI agent powered by DeepSeek Harness.\n\nYou are a terse assistant running a dispatched task. Answer briefly.\n\nCheck the [exit code: N] marker on every bash result; investigate failures befor"
+      },
+      {
+       "role": "user",
+       "text": "請用繁體中文簡短回答：2 加 2 等於多少？只回答一句。"
+      },
+      {
+       "role": "user",
+       "text": "<system-reminder>\nThe following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not ove"
+      },
+      {
+       "role": "user",
+       "text": "Current runtime context. This snapshot supersedes earlier runtime-context snapshots.\n\nCurrent working directory: \"/tmp/r07-c/evidence/work-1\".\n\nCurrent DSH file policy: workspace-write. Any available "
+      },
+      {
+       "role": "user",
+       "text": "<system-reminder>\nA skill is a reusable set of task-specific instructions. The following skills are available in this session:\n\n<available_skills>\n- `cli-import-output-verification`: 用 AI-CivilCAD imp"
+      },
+      {
+       "role": "assistant",
+       "text": "2 加 2 等於 4。"
+      }
+     ],
+     "elapsedMs": 2296
+    },
+    "outcome": {
+     "status": "completed",
+     "dispatchId": "r07-c-lastmile-1",
+     "taskId": "r07-task-1",
+     "sessionId": "ecacdaf1-3a8b-4935-847f-a85c3548b2e3",
+     "model": {
+      "provider": "custom-opencode-go-responses",
+      "model": "subq-savant-1.4-free"
+     },
+     "summary": "2 加 2 等於 4。"
+    },
+    "progress": [
+     {
+      "phase": "accepted",
+      "detail": {
+       "projectId": "R07-C",
+       "round": "r07",
+       "taskRef": "lastmile-1"
+      },
+      "at": "2026-12-11T09:25:13.282Z"
+     },
+     {
+      "phase": "running",
+      "detail": {
+       "sessionId": "ecacdaf1-3a8b-4935-847f-a85c3548b2e3",
+       "model": "custom-opencode-go-responses/subq-savant-1.4-free"
+      },
+      "at": "2026-12-11T09:25:13.745Z"
+     },
+     {
+      "phase": "reporting",
+      "detail": {
+       "outcome": "complete"
+      },
+      "at": "2026-12-11T09:25:16.044Z"
+     }
+    ],
+    "records": [],
+    "finishedAt": "2026-12-11T09:25:16.056Z",
+    "totalElapsedMs": 2775
+   },
+   "result": {
+    "terminal": "succeeded",
+    "result": {
+     "schema": "dsh-directwork.result.v1",
+     "dispatch_id": "r07-c-lastmile-1",
+     "session_id": "ecacdaf1-3a8b-4935-847f-a85c3548b2e3",
+     "project_id": "R07-C",
+     "round": "r07",
+     "task_ref": "lastmile-1",
+     "status": "succeeded",
+     "summary": "2 加 2 等於 4。",
+     "model": "custom-opencode-go-responses/subq-savant-1.4-free",
+     "started_at": "2026-12-11T09:25:13.282Z",
+     "finished_at": "2026-12-11T09:25:16.044Z"
+    }
+   }
+  },
+  {
+   "dispatchId": "r07-c-lastmile-2",
+   "instruction": "請列出三個台灣城市名稱，用逗號分隔，只回答一行。",
+   "dir": "/tmp/r07-c/evidence/work-2",
+   "taskFile": "/tmp/r07-c/evidence/work-2/task.json",
+   "resultFile": "/tmp/r07-c/evidence/work-2/result.json",
+   "outFile": "/tmp/r07-c/evidence/work-2/probe-evidence.json",
+   "overlayFile": "/tmp/r07-c/evidence/work-2/overlay.yml",
+   "command": "dsh --profile headless --patch /tmp/r07-c/evidence/work-2/overlay.yml dispatch-probe",
+   "submitted": {
+    "work_id": "dw-20261211T092511-94471b549e0b9394",
+    "dispatch_id": "r07-c-lastmile-2",
+    "command": "dsh --profile headless --patch /tmp/r07-c/evidence/work-2/overlay.yml dispatch-probe",
+    "cwd": "/tmp/r07-c/evidence/work-2",
+    "timeout_sec": 300,
+    "status": "pending",
+    "exit_code": 0,
+    "created_at": "2026-12-11T09:25:11.631897223Z"
+   },
+   "workId": "dw-20261211T092511-94471b549e0b9394",
+   "work": {
+    "work_id": "dw-20261211T092511-94471b549e0b9394",
+    "dispatch_id": "r07-c-lastmile-2",
+    "command": "dsh --profile headless --patch /tmp/r07-c/evidence/work-2/overlay.yml dispatch-probe",
+    "cwd": "/tmp/r07-c/evidence/work-2",
+    "timeout_sec": 300,
+    "status": "succeeded",
+    "slot": 1,
+    "pid": 22382,
+    "exit_code": 0,
+    "stdout_path": "/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-94471b549e0b9394.stdout.log",
+    "stderr_path": "/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-94471b549e0b9394.stderr.log",
+    "created_at": "2026-12-11T09:25:11.631897223Z",
+    "claimed_at": "2026-12-11T09:25:16.137042534Z",
+    "started_at": "2026-12-11T09:25:16.139855034Z",
+    "finished_at": "2026-12-11T09:25:19.4831217Z",
+    "heartbeat_at": "2026-12-11T09:25:16.139855034Z"
+   },
+   "events": [
+    {
+     "seq": 2,
+     "work_id": "dw-20261211T092511-94471b549e0b9394",
+     "type": "accepted",
+     "detail": "durable work created",
+     "created_at": "2026-12-11T09:25:11.631949984Z"
+    },
+    {
+     "seq": 8,
+     "work_id": "dw-20261211T092511-94471b549e0b9394",
+     "type": "claimed",
+     "detail": "slot=1 machine=localhost",
+     "created_at": "2026-12-11T09:25:16.137045815Z"
+    },
+    {
+     "seq": 9,
+     "work_id": "dw-20261211T092511-94471b549e0b9394",
+     "type": "running",
+     "detail": "slot=1 pid=22382",
+     "created_at": "2026-12-11T09:25:16.139859878Z"
+    },
+    {
+     "seq": 10,
+     "work_id": "dw-20261211T092511-94471b549e0b9394",
+     "type": "succeeded",
+     "detail": "process exited successfully",
+     "created_at": "2026-12-11T09:25:19.483122793Z"
+    },
+    {
+     "seq": 11,
+     "work_id": "dw-20261211T092511-94471b549e0b9394",
+     "type": "drive_visual_upload_skipped",
+     "detail": "{\"selected\":0,\"uploaded\":0,\"reused\":0,\"failed\":0,\"skipped\":\"no eligible visual artifacts\",\"status\":\"skipped\"}",
+     "created_at": "2026-12-11T09:25:19.486839095Z"
+    },
+    {
+     "seq": 12,
+     "work_id": "dw-20261211T092511-94471b549e0b9394",
+     "type": "knowledge_promotion_failed",
+     "detail": "knowledge promote: Post \"http://127.0.0.1:8848/knowledge/directwork-success\": dial tcp 127.0.0.1:8848: connect: connection refused",
+     "created_at": "2026-12-11T09:25:19.48850847Z"
+    }
+   ],
+   "stdout": "{\"work_id\":\"dw-20261211T092511-94471b549e0b9394\",\"stream\":\"stdout\",\"path\":\"/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-94471b549e0b9394.stdout.log\",\"size\":440,\"text\":\"[dispatch-progress] accepted {\\\"projectId\\\":\\\"R07-C\\\",\\\"round\\\":\\\"r07\\\",\\\"taskRef\\\":\\\"lastmile-2\\\"}\\n[dispatch-progress] running {\\\"sessionId\\\":\\\"b8d4320a-6e51-4b4f-9566-4e42af1f72d9\\\",\\\"model\\\":\\\"custom-opencode-go-responses/subq-savant-1.4-free\\\"}\\n[dispatch-progress] reporting {\\\"outcome\\\":\\\"complete\\\"}\\n[dispatch-terminal] succeeded\\n[dispatch-probe] completed session=b8d4320a-6e51-4b4f-9566-4e42af1f72d9 model=custom-opencode-go-responses/subq-savant-1.4-free\\n\",\"encoding\":\"utf-8\",\"truncated\":false}\n",
+   "stderr": "{\"work_id\":\"dw-20261211T092511-94471b549e0b9394\",\"stream\":\"stderr\",\"path\":\"/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-94471b549e0b9394.stderr.log\",\"size\":0,\"text\":\"\",\"encoding\":\"utf-8\",\"truncated\":false}\n",
+   "probeEvidence": {
+    "probe": "r07-c-last-mile",
+    "startedAt": "2026-12-11T09:25:17.389Z",
+    "taskFile": "/tmp/r07-c/evidence/work-2/task.json",
+    "resultFile": "/tmp/r07-c/evidence/work-2/result.json",
+    "out": "/tmp/r07-c/evidence/work-2/probe-evidence.json",
+    "taskId": "r07-task-2",
+    "dispatchId": "r07-c-lastmile-2",
+    "leaseId": "local-lease-2",
+    "sessionId": "b8d4320a-6e51-4b4f-9566-4e42af1f72d9",
+    "selected": {
+     "provider": "custom-opencode-go-responses",
+     "model": "subq-savant-1.4-free"
+    },
+    "composedPreset": "lastmile",
+    "drive": {
+     "status": "idle",
+     "reason": {
+      "kind": "completed"
+     },
+     "lastMessage": "台北, 台中, 高雄",
+     "messageCount": 6,
+     "messages": [
+      {
+       "role": "system",
+       "text": "You are an AI agent powered by DeepSeek Harness.\n\nYou are a terse assistant running a dispatched task. Answer briefly.\n\nCheck the [exit code: N] marker on every bash result; investigate failures befor"
+      },
+      {
+       "role": "user",
+       "text": "請列出三個台灣城市名稱，用逗號分隔，只回答一行。"
+      },
+      {
+       "role": "user",
+       "text": "<system-reminder>\nThe following workspace instructions may be relevant to your work. Use them as guidance when applicable. More specific instructions take precedence over broader ones. They do not ove"
+      },
+      {
+       "role": "user",
+       "text": "Current runtime context. This snapshot supersedes earlier runtime-context snapshots.\n\nCurrent working directory: \"/tmp/r07-c/evidence/work-2\".\n\nCurrent DSH file policy: workspace-write. Any available "
+      },
+      {
+       "role": "user",
+       "text": "<system-reminder>\nA skill is a reusable set of task-specific instructions. The following skills are available in this session:\n\n<available_skills>\n- `cli-import-output-verification`: 用 AI-CivilCAD imp"
+      },
+      {
+       "role": "assistant",
+       "text": "台北, 台中, 高雄"
+      }
+     ],
+     "elapsedMs": 1653
+    },
+    "outcome": {
+     "status": "completed",
+     "dispatchId": "r07-c-lastmile-2",
+     "taskId": "r07-task-2",
+     "sessionId": "b8d4320a-6e51-4b4f-9566-4e42af1f72d9",
+     "model": {
+      "provider": "custom-opencode-go-responses",
+      "model": "subq-savant-1.4-free"
+     },
+     "summary": "台北, 台中, 高雄"
+    },
+    "progress": [
+     {
+      "phase": "accepted",
+      "detail": {
+       "projectId": "R07-C",
+       "round": "r07",
+       "taskRef": "lastmile-2"
+      },
+      "at": "2026-12-11T09:25:17.391Z"
+     },
+     {
+      "phase": "running",
+      "detail": {
+       "sessionId": "b8d4320a-6e51-4b4f-9566-4e42af1f72d9",
+       "model": "custom-opencode-go-responses/subq-savant-1.4-free"
+      },
+      "at": "2026-12-11T09:25:17.745Z"
+     },
+     {
+      "phase": "reporting",
+      "detail": {
+       "outcome": "complete"
+      },
+      "at": "2026-12-11T09:25:19.401Z"
+     }
+    ],
+    "records": [],
+    "finishedAt": "2026-12-11T09:25:19.409Z",
+    "totalElapsedMs": 2020
+   },
+   "result": {
+    "terminal": "succeeded",
+    "result": {
+     "schema": "dsh-directwork.result.v1",
+     "dispatch_id": "r07-c-lastmile-2",
+     "session_id": "b8d4320a-6e51-4b4f-9566-4e42af1f72d9",
+     "project_id": "R07-C",
+     "round": "r07",
+     "task_ref": "lastmile-2",
+     "status": "succeeded",
+     "summary": "台北, 台中, 高雄",
+     "model": "custom-opencode-go-responses/subq-savant-1.4-free",
+     "started_at": "2026-12-11T09:25:17.390Z",
+     "finished_at": "2026-12-11T09:25:19.401Z"
+    }
+   }
+  }
+ ],
+ "nodeStatusBefore": {
+  "advertise": "http://127.0.0.1:8787",
+  "build_time": "2026-10-29T21:44:00+08:00",
+  "busy": 0,
+  "chatgpt_publisher_auth_source": "durable-machine-credential-unavailable",
+  "chatgpt_publisher_enabled": false,
+  "commit": "unknown",
+  "machine": "localhost",
+  "max_workers": 1,
+  "online": true,
+  "peer_transport": {
+   "schema": "directwork.peer-transport-status.v1",
+   "configured": {},
+   "verified": {},
+   "rejected": {}
+  },
+  "peers": [],
+  "queued": 0,
+  "reported_at": "2026-12-11T09:25:11.469967796Z",
+  "runtime_sha_gate": {
+   "ready": false,
+   "reason": "runtime_commit_unknown",
+   "repo_root": "/root/workspace/dsh-directwork-wt/agent-c",
+   "repo_head": "fa9d5347ce6b15c8a9a1edb86b7785a902db81a1",
+   "branch": "rd/c-session",
+   "ref": "refs/heads/rd/c-session",
+   "git_status": "## rd/c-session\n?? node_modules\n?? probes/dispatch-probe/\n?? scripts/r07-last-mile.mjs",
+   "git_log": "fa9d534 (HEAD -> rd/c-session, main) merge(r06-c): dispatch queue/orchestrator loop with fake server\n81ad1e1 r06-c: dispatch orchestrator + queue prototype (dedup, slots, graceful stop, fake server integration)\n9ea94fd docs: r06 integration evidence\n3cf3542 merge-fix: keep B's tested DirectWork modules as .cjs under the ESM package\ne6054dc merge(r06-b): DirectWork client/protocol + local-node real work probe",
+   "runtime_binary_sha": "unknown",
+   "runtime_binary_path": "/tmp/dw-build-matrix/directwork-node-linux-arm64",
+   "runtime_binary_sha256": "1ae70745778efe6ea32e5016b60dd6263e9537db81f67eefeabac4e565fe114b",
+   "working_tree_drift_paths": [
+    "node_modules",
+    "probes/dispatch-probe/",
+    "scripts/r07-last-mile.mjs"
+   ]
+  },
+  "target_commit": "unknown",
+  "upgrade_verified": false,
+  "version": "v0.9.16",
+  "version_time": "2026-10-29T21:44:00+08:00"
+ },
+ "nodeStatusAfter": {
+  "advertise": "http://127.0.0.1:8787",
+  "build_time": "2026-10-29T21:44:00+08:00",
+  "busy": 0,
+  "chatgpt_publisher_auth_source": "durable-machine-credential-unavailable",
+  "chatgpt_publisher_enabled": false,
+  "commit": "unknown",
+  "machine": "localhost",
+  "max_workers": 1,
+  "online": true,
+  "peer_transport": {
+   "schema": "directwork.peer-transport-status.v1",
+   "configured": {},
+   "verified": {},
+   "rejected": {}
+  },
+  "peers": [],
+  "queued": 0,
+  "reported_at": "2026-12-11T09:25:19.69496222Z",
+  "runtime_sha_gate": {
+   "ready": false,
+   "reason": "runtime_commit_unknown",
+   "repo_root": "/root/workspace/dsh-directwork-wt/agent-c",
+   "repo_head": "fa9d5347ce6b15c8a9a1edb86b7785a902db81a1",
+   "branch": "rd/c-session",
+   "ref": "refs/heads/rd/c-session",
+   "git_status": "## rd/c-session\n?? node_modules\n?? probes/dispatch-probe/\n?? scripts/r07-last-mile.mjs",
+   "git_log": "fa9d534 (HEAD -> rd/c-session, main) merge(r06-c): dispatch queue/orchestrator loop with fake server\n81ad1e1 r06-c: dispatch orchestrator + queue prototype (dedup, slots, graceful stop, fake server integration)\n9ea94fd docs: r06 integration evidence\n3cf3542 merge-fix: keep B's tested DirectWork modules as .cjs under the ESM package\ne6054dc merge(r06-b): DirectWork client/protocol + local-node real work probe",
+   "runtime_binary_sha": "unknown",
+   "runtime_binary_path": "/tmp/dw-build-matrix/directwork-node-linux-arm64",
+   "runtime_binary_sha256": "1ae70745778efe6ea32e5016b60dd6263e9537db81f67eefeabac4e565fe114b",
+   "working_tree_drift_paths": [
+    "node_modules",
+    "probes/dispatch-probe/",
+    "scripts/r07-last-mile.mjs"
+   ]
+  },
+  "target_commit": "unknown",
+  "upgrade_verified": false,
+  "version": "v0.9.16",
+  "version_time": "2026-10-29T21:44:00+08:00"
+ },
+ "workListAfter": {
+  "works": [
+   {
+    "work_id": "dw-20261211T092511-94471b549e0b9394",
+    "dispatch_id": "r07-c-lastmile-2",
+    "command": "dsh --profile headless --patch /tmp/r07-c/evidence/work-2/overlay.yml dispatch-probe",
+    "cwd": "/tmp/r07-c/evidence/work-2",
+    "timeout_sec": 300,
+    "status": "succeeded",
+    "slot": 1,
+    "pid": 22382,
+    "exit_code": 0,
+    "stdout_path": "/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-94471b549e0b9394.stdout.log",
+    "stderr_path": "/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-94471b549e0b9394.stderr.log",
+    "created_at": "2026-12-11T09:25:11.631897223Z",
+    "claimed_at": "2026-12-11T09:25:16.137042534Z",
+    "started_at": "2026-12-11T09:25:16.139855034Z",
+    "finished_at": "2026-12-11T09:25:19.4831217Z",
+    "heartbeat_at": "2026-12-11T09:25:16.139855034Z"
+   },
+   {
+    "work_id": "dw-20261211T092511-0907baa955675fa0",
+    "dispatch_id": "r07-c-lastmile-1",
+    "command": "dsh --profile headless --patch /tmp/r07-c/evidence/work-1/overlay.yml dispatch-probe",
+    "cwd": "/tmp/r07-c/evidence/work-1",
+    "timeout_sec": 300,
+    "status": "succeeded",
+    "slot": 1,
+    "pid": 21982,
+    "exit_code": 0,
+    "stdout_path": "/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-0907baa955675fa0.stdout.log",
+    "stderr_path": "/tmp/r07-dw-node-HuyKOb/logs/dw-20261211T092511-0907baa955675fa0.stderr.log",
+    "created_at": "2026-12-11T09:25:11.622242953Z",
+    "claimed_at": "2026-12-11T09:25:11.751187692Z",
+    "started_at": "2026-12-11T09:25:11.756204359Z",
+    "finished_at": "2026-12-11T09:25:16.130615815Z",
+    "heartbeat_at": "2026-12-11T09:25:11.756204359Z"
+   }
+  ]
+ },
+ "secondClaim": {
+  "proven": true,
+  "firstFinishedAt": "2026-12-11T09:25:16.130615815Z",
+  "secondClaimedAt": "2026-12-11T09:25:16.137042534Z",
+  "firstSlot": 1,
+  "secondSlot": 1,
+  "firstWorkId": "dw-20261211T092511-0907baa955675fa0",
+  "secondWorkId": "dw-20261211T092511-94471b549e0b9394"
+ },
+ "finishedAt": "2026-12-11T09:25:19.803Z"
+}
