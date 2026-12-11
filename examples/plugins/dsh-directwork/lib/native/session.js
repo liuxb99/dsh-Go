@@ -10,6 +10,10 @@
  * binds its context once with bindNativeSession(ctx); every call after that
  * uses the bound context. A caller may also pass `ctx` explicitly.
  */
+import { copyFile, readFile, rename, writeFile } from 'node:fs/promises'
+import { readdirSync } from 'node:fs'
+import { join } from 'node:path'
+import { zstdCompressSync, zstdDecompressSync } from 'node:zlib'
 import { createUserMessage } from '@deepseek-ai/dsh-llm'
 import { SessionId } from '@deepseek-ai/dsh-session'
 
@@ -98,12 +102,20 @@ export async function openWorkSession(options = {}) {
 
   let handle
   if (resumeSessionId !== undefined) {
-    handle = await ctx.agents.resume({
+    const resume = () => ctx.agents.resume({
       resumeSessionId: SessionId(String(resumeSessionId)),
       agentOptions,
       setup,
       ...(signal === undefined ? {} : { signal }),
     })
+    try {
+      handle = await resume()
+    } catch (error) {
+      if (options.repairCorrupt === false || !isUnidentifiedMessageCorruption(error)) throw error
+      const repair = await repairStoredSession(ctx, resumeSessionId, options)
+      if (repair.repaired === 0) throw error
+      handle = await resume()
+    }
   } else {
     handle = await ctx.agents.create({
       sessionId: SessionId(sessionId ?? crypto.randomUUID()),
@@ -114,9 +126,10 @@ export async function openWorkSession(options = {}) {
       ...(signal === undefined ? {} : { signal }),
     })
   }
+  const agent = options.guardMessages === false ? handle.agent : guardAgentMessages(handle.agent)
   return {
     sessionId: String(handle.agent.id),
-    agent: handle.agent,
+    agent,
     dispose: () => handle.dispose(),
   }
 }
@@ -201,6 +214,128 @@ export async function driveToIdle(agent, options = {}) {
   }
   const last = readLastAssistantMessage(agent)
   return { status: outcome, reason: turnReason, lastMessage: last.text, message: last.message, messages: last.messages, messageCount: last.messages.length, elapsedMs: Date.now() - startedAt }
+}
+
+/** Message event types whose payload carries an identified message. */
+const MESSAGE_EVENT_TYPES = new Set(['user/message', 'developer/message', 'system/message', 'assistant/message', 'tool/result'])
+
+function messageOf(event) {
+  return event.type === 'user/message' ? event.data : event.data?.message
+}
+
+/** The identified message id of an event, or undefined when it is missing. */
+export function messageIdOf(event) {
+  if (!MESSAGE_EVENT_TYPES.has(event?.type)) return undefined
+  const message = messageOf(event)
+  return typeof message?.id === 'string' && message.id !== '' ? message.id : undefined
+}
+
+/** Events that resume/seed validation would reject ("lacks an identified message"). */
+export function findUnidentifiedMessageEvents(events) {
+  return events.filter(event => MESSAGE_EVENT_TYPES.has(event?.type) && messageIdOf(event) === undefined)
+}
+
+/**
+ * Return a copy of the events where every message event without an id gets a
+ * generated one. Nothing else is changed.
+ * @returns {{ events: object[], repaired: number }}
+ */
+export function withGeneratedMessageIds(events, makeId = () => crypto.randomUUID()) {
+  let repaired = 0
+  const next = events.map(event => {
+    if (!MESSAGE_EVENT_TYPES.has(event?.type) || messageIdOf(event) !== undefined) return event
+    repaired += 1
+    if (event.type === 'user/message') return { ...event, data: { ...event.data, id: makeId() } }
+    return { ...event, data: { ...event.data, message: { ...event.data.message, id: makeId() } } }
+  })
+  return { events: next, repaired }
+}
+
+/** Whether an error is the known resume rejection for an unidentified message. */
+export function isUnidentifiedMessageCorruption(error) {
+  const text = String(error?.message ?? error)
+  return text.includes('SessionPersistenceCorruptionError') || text.includes('lacks an identified message')
+}
+
+function findSessionDirectory(root, sessionId) {
+  for (const entry of readdirSync(root, { withFileTypes: true })) {
+    if (!entry.isDirectory()) continue
+    const candidate = join(root, entry.name, sessionId)
+    try {
+      if (readdirSync(candidate).some(name => name.startsWith('session.') && name.endsWith('.jsonl.zstd'))) return candidate
+    } catch {
+      // not this project directory
+    }
+  }
+  return undefined
+}
+
+/**
+ * Minimal workaround for sessions stored before message ids were enforced:
+ * the engine accepts an unidentified message at append time but rejects the
+ * stored log on resume. Rewrite only those events (id filled in), keeping a
+ * byte backup, then let the caller resume normally.
+ *
+ * Assumes the JSONL persistence layout `$DSH_HOME/sessions/<cwd>/<sessionId>/`.
+ * @returns {{ repaired: number, path?: string, backup?: string }}
+ */
+export async function repairStoredSession(ctx, sessionId, options = {}) {
+  const persistence = ctx.get?.('sessionPersistence')
+  const root = options.sessionsRoot ?? persistence?.root
+  if (typeof root !== 'string' || root === '') throw new Error('repairStoredSession: no sessions root (pass sessionsRoot)')
+  const dir = findSessionDirectory(root, String(sessionId))
+  if (dir === undefined) throw new Error(`repairStoredSession: session ${sessionId} not found under ${root}`)
+  const file = readdirSync(dir)
+    .filter(name => name.startsWith('session.') && name.endsWith('.jsonl.zstd'))
+    .sort()
+    .at(-1)
+  const path = join(dir, file)
+  const text = zstdDecompressSync(await readFile(path)).toString('utf8')
+  const lines = text.split('\n').filter(line => line !== '')
+  const header = JSON.parse(lines[0])
+  if (header?.type !== 'session' || header?.id !== String(sessionId)) {
+    throw new Error(`repairStoredSession: unexpected header in ${path}`)
+  }
+  const events = lines.slice(1).map(line => JSON.parse(line))
+  const { events: repairedEvents, repaired } = withGeneratedMessageIds(events, options.makeId)
+  if (repaired === 0) return { repaired: 0, path }
+  const backup = `${path}.bak-${Date.now()}`
+  await copyFile(path, backup)
+  // The reader requires the first zstd frame to be exactly the header line;
+  // keep that frame boundary and put every event in the following frame(s).
+  const frames = [zstdCompressSync(Buffer.from(`${lines[0]}\n`, 'utf8'))]
+  if (repairedEvents.length > 0) {
+    frames.push(zstdCompressSync(Buffer.from(`${repairedEvents.map(event => JSON.stringify(event)).join('\n')}\n`, 'utf8')))
+  }
+  const temporary = `${path}.tmp-${process.pid}`
+  await writeFile(temporary, Buffer.concat(frames))
+  await rename(temporary, path)
+  return { repaired, path, backup }
+}
+
+/**
+ * Ensure a message handed to an Agent is identified. The engine persists
+ * plugins' raw messages as-is and only validates them on resume.
+ */
+export function normalizeWorkMessage(input) {
+  if (input === null || typeof input !== 'object') return input
+  if (typeof input.id === 'string' && input.id !== '') return input
+  return { ...input, id: crypto.randomUUID() }
+}
+
+/** Shadow followup/steer/inject so every queued message carries an id. */
+function guardAgentMessages(agent) {
+  for (const method of ['followup', 'steer', 'inject']) {
+    const original = agent[method]
+    if (typeof original !== 'function') continue
+    Object.defineProperty(agent, method, {
+      configurable: true,
+      enumerable: false,
+      writable: true,
+      value(input) { return original.call(this, normalizeWorkMessage(input)) },
+    })
+  }
+  return agent
 }
 
 /** Build the plugin-owned user message used by driveToIdle. */

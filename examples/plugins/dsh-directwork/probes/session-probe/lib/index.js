@@ -42,8 +42,16 @@ export function apply(ctx, config = {}) {
         evidence.model = evidence.selected?.model
         evidence.prompt = config.prompt
         evidence.composedPreset = ctx.agentPresets.composedPreset(handle.agent.ctx)
+        if (config.rawFollowup === true) {
+          // Simulate a dispatch plugin that queues a bare message (no id).
+          handle.agent.followup({
+            role: 'user',
+            content: [{ type: 'text', text: config.rawText ?? 'raw dispatch message without id' }],
+            source: { kind: 'directwork', dispatchId: 'r07-c2-plugin-dedup-C', taskId: 'r07c2-c' },
+          })
+        }
         const result = await driveToIdle(handle.agent, {
-          prompt: config.prompt,
+          prompt: config.rawFollowup === true ? undefined : config.prompt,
           timeoutMs: config.timeoutMs ?? 180000,
           ctx,
         })
